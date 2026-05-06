@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rangkuman Cloud Computing</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      background: #050d1a;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #c8deff;
+      position: relative;
+      overflow-x: hidden;
+    }
+ 
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, rgba(37,99,235,0.18) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+ 
+    .cc-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+ 
+    .cc-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #3b82f6;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+ 
+    .cc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 50%, #dbeafe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+ 
+    .cc-subtitle {
+      font-size: 0.85rem;
+      color: #4a7ab5;
+      margin-top: 0.5rem;
+    }
+ 
+    .cc-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, #1d4ed8, #60a5fa, transparent);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+ 
+    .cc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+ 
+    .cc-card {
+      background: rgba(10,25,55,0.7);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.5s ease both;
+    }
+ 
+    .cc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(96,165,250,0.6), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+ 
+    .cc-card:hover {
+      border-color: rgba(96,165,250,0.45);
+      transform: translateY(-2px);
+    }
+ 
+    .cc-card:hover::before { opacity: 1; }
+ 
+    .cc-card.wide { grid-column: 1 / -1; }
+ 
+    .cc-card-icon {
+      font-size: 20px;
+      color: #3b82f6;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+ 
+    .cc-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #93c5fd;
+      margin: 0 0 0.75rem;
+      letter-spacing: 0.3px;
+    }
+ 
+    .cc-card p {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #7ba8d4;
+      margin: 0;
+    }
+ 
+    .cc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+ 
+    .cc-list li {
+      font-size: 0.82rem;
+      color: #7ba8d4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+ 
+    .cc-list li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #3b82f6;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+ 
+    .cc-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+ 
+    .badge-saas { background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
+    .badge-paas { background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.35); }
+    .badge-iaas { background: rgba(20,184,166,0.2); color: #5eead4; border: 1px solid rgba(20,184,166,0.35); }
+ 
+    .cc-tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin: 3px 3px 0 0;
+      font-weight: 500;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(96,165,250,0.25);
+      color: #93c5fd;
+    }
+ 
+    .cc-pro { color: #4ade80; }
+    .cc-con { color: #f87171; }
+ 
+    .cc-finops {
+      background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(7,89,133,0.15));
+      border-color: rgba(59,130,246,0.35);
+    }
+ 
+    .finops-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #3b82f6;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+ 
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+ 
+    .pros-cons-col h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 0 0 0.6rem;
+    }
+ 
+    .col-pro h4 { color: #4ade80; }
+    .col-con h4 { color: #f87171; }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .cc-card:nth-child(1) { animation-delay: 0.05s; }
+    .cc-card:nth-child(2) { animation-delay: 0.10s; }
+    .cc-card:nth-child(3) { animation-delay: 0.15s; }
+    .cc-card:nth-child(4) { animation-delay: 0.20s; }
+    .cc-card:nth-child(5) { animation-delay: 0.25s; }
+    .cc-card:nth-child(6) { animation-delay: 0.30s; }
+ 
+    @media (max-width: 520px) {
+      .cc-grid { grid-template-columns: 1fr; }
+      .cc-card.wide { grid-column: 1; }
+      .cc-title { font-size: 2rem; }
+      .pros-cons-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="cc-header">
+    <p class="cc-eyebrow">Rangkuman Materi</p>
+    <h1 class="cc-title">Cloud Computing</h1>
+    <p class="cc-subtitle">Layanan komputasi berbasis internet masa kini</p>
+    <div class="cc-divider"></div>
+  </div>
+ 
+  <div class="cc-grid">
+ 
+    <div class="cc-card wide">
+      <i class="ti ti-cloud cc-card-icon" aria-hidden="true"></i>
+      <h2 class="cc-card-title">Pengertian</h2>
+      <p>Cloud computing adalah layanan komputasi melalui internet yang menyediakan storage, server, dan aplikasi — tanpa harus memiliki perangkat sendiri. Cukup terhubung dan pakai.</p>
+    </div>
+ 
+    <div class="cc-card">
+      <i class="ti ti-adjustments cc-card-icon" aria-hidden="true"></i>
+      <h2 class="cc-card-title">Karakteristik Utama</h2>
+      <ul class="cc-list">
+        <li>Resource pooling</li>
+        <li>Broad access via internet</li>
+        <li>Measured service (bayar sesuai pakai)</li>
+        <li>Rapid elasticity (fleksibel)</li>
+        <li>Self-service</li>
+      </ul>
+    </div>
+ 
+    <div class="cc-card">
+      <i class="ti ti-layout-grid cc-card-icon" aria-hidden="true"></i>
+      <h2 class="cc-card-title">Deployment Model</h2>
+      <div style="margin-top:0.3rem; display:flex; flex-wrap:wrap;">
+        <span class="cc-tag">Public Cloud</span>
+        <span class="cc-tag">Private Cloud</span>
+        <span class="cc-tag">Hybrid Cloud</span>
+        <span class="cc-tag">Community Cloud</span>
+      </div>
+    </div>
+ 
+    <div class="cc-card wide">
+      <i class="ti ti-stack cc-card-icon" aria-hidden="true"></i>
+      <h2 class="cc-card-title">Jenis Layanan</h2>
+      <ul class="cc-list">
+        <li><span class="cc-badge badge-saas">SaaS</span> Pakai aplikasi langsung tanpa install — contoh: Gmail, Google Docs</li>
+        <li><span class="cc-badge badge-paas">PaaS</span> Platform untuk develop &amp; deploy aplikasi — contoh: Google App Engine</li>
+        <li><span class="cc-badge badge-iaas">IaaS</span> Sewa server &amp; infrastruktur virtual — contoh: AWS EC2, Azure VM</li>
+      </ul>
+    </div>
+ 
+    <div class="cc-card">
+      <i class="ti ti-plus-minus cc-card-icon" aria-hidden="true"></i>
+      <h2 class="cc-card-title">Kelebihan &amp; Kekurangan</h2>
+      <div class="pros-cons-grid">
+        <div class="pros-cons-col col-pro">
+          <h4>+ Kelebihan</h4>
+          <ul class="cc-list">
+            <li class="cc-pro">Hemat biaya</li>
+            <li class="cc-pro">Fleksibel &amp; scalable</li>
+            <li class="cc-pro">Akses di mana saja</li>
+          </ul>
+        </div>
+        <div class="pros-cons-col col-con">
+          <h4>− Kekurangan</h4>
+          <ul class="cc-list">
+            <li class="cc-con">Bergantung internet</li>
+            <li class="cc-con">Risiko keamanan data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="cc-card cc-finops">
+      <span class="finops-label">Financial Operations</span>
+      <h2 class="cc-card-title">FinOps</h2>
+      <p>Praktik mengelola biaya cloud secara efisien agar investasi teknologi memberikan nilai bisnis maksimal — dengan kolaborasi antara tim teknis, keuangan, dan manajemen.</p>
+    </div>
+ 
+  </div>
+ 
+</body>
+</html>
